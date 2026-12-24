@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+title UC-09. Сохранение и переименование диалога
+rectangle "AI Друг" {
+  usecase "UC-09: Сохранение и переименование диалога" as UC09
+  usecase "Альтернатива A1: Пользователь закрепляет диалог вверху списка." as Alt1
+  usecase "Альтернатива A2: Пользователь снимает закрепление." as Alt2
+  usecase "Негативный N1: Пустое имя — сохранение блокируется, показывается подсказка." as Neg1
+  usecase "Негативный N2: Имя слишком длинное — обрезается до лимита." as Neg2
+}
+actor "Пользователь" as Act0
+Act0 --> UC09
+UC09 ..> Alt1 : <<extend>>
+UC09 ..> Alt2 : <<extend>>
+UC09 ..> Neg1 : <<extend>>
+UC09 ..> Neg2 : <<extend>>
+@enduml

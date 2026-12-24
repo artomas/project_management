@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+title UC-06. Начало нового диалога с персонажем
+rectangle "AI Друг" {
+  usecase "UC-06: Начало нового диалога с персонажем" as UC06
+  usecase "Альтернатива A1: Пользователь продолжает последний диалог вместо создания нового." as Alt1
+  usecase "Альтернатива A2: Пользователь выбирает стартовую реплику из списка." as Alt2
+  usecase "Негативный N1: Провайдер недоступен — диалог создаётся, но ответ помечается как ошибка и повторяется позже." as Neg1
+  usecase "Негативный N2: Лимит активных диалогов достигнут — предлагается удалить старый диалог." as Neg2
+}
+actor "Пользователь" as Act0
+rectangle "LLM-провайдер (OpenRouter)" as Act1
+Act0 --> UC06
+Act1 --> UC06
+UC06 ..> Alt1 : <<extend>>
+UC06 ..> Alt2 : <<extend>>
+UC06 ..> Neg1 : <<extend>>
+UC06 ..> Neg2 : <<extend>>
+@enduml

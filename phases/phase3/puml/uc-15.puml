@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+title UC-15. Настройка safe mode и фильтров безопасности
+rectangle "AI Друг" {
+  usecase "UC-15: Настройка safe mode и фильтров безопасности" as UC15
+  usecase "Альтернатива A1: Пользователь возвращает фильтры к значению по умолчанию." as Alt1
+  usecase "Альтернатива A2: Пользователь читает пояснение, что отключение safe mode — на свой риск." as Alt2
+  usecase "Негативный N1: Отключение safe mode в регионе с обязательным фильтром недоступно." as Neg1
+  usecase "Негативный N2: Промпт нарушает политику — система перехватывает запрос до LLM." as Neg2
+}
+actor "Пользователь" as Act0
+actor "Модератор" as Act1
+Act0 --> UC15
+Act1 --> UC15
+UC15 ..> Alt1 : <<extend>>
+UC15 ..> Alt2 : <<extend>>
+UC15 ..> Neg1 : <<extend>>
+UC15 ..> Neg2 : <<extend>>
+@enduml

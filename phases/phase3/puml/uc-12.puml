@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+title UC-12. Управление персонажами: избранное и архивирование
+rectangle "AI Друг" {
+  usecase "UC-12: Управление персонажами: избранное и архивирование" as UC12
+  usecase "Альтернатива A1: Пользователь публикует своего персонажа в каталог." as Alt1
+  usecase "Альтернатива A2: Пользователь копирует персонажа себе." as Alt2
+  usecase "Негативный N1: Лимит избранного превышен — добавление блокируется." as Neg1
+  usecase "Негативный N2: Персонаж используется в активном диалоге — предупреждение при архивировании." as Neg2
+}
+actor "Пользователь" as Act0
+Act0 --> UC12
+UC12 ..> Alt1 : <<extend>>
+UC12 ..> Alt2 : <<extend>>
+UC12 ..> Neg1 : <<extend>>
+UC12 ..> Neg2 : <<extend>>
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+title UC-13. Отображение дневного лимита сообщений
+rectangle "AI Друг" {
+  usecase "UC-13: Отображение дневного лимита сообщений" as UC13
+  usecase "Альтернатива A1: Пользователь открывает экран лимитов и смотрит детализацию." as Alt1
+  usecase "Альтернатива A2: Пользователь видит остаток пакета сообщений." as Alt2
+  usecase "Негативный N1: Счётчик не синхронизирован — лимит считается консервативно." as Neg1
+  usecase "Негативный N2: Часовой пояс не определён — сброс считается по UTC." as Neg2
+}
+actor "Пользователь" as Act0
+Act0 --> UC13
+UC13 ..> Alt1 : <<extend>>
+UC13 ..> Alt2 : <<extend>>
+UC13 ..> Neg1 : <<extend>>
+UC13 ..> Neg2 : <<extend>>
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+title UC-05. Настройка персонажа
+rectangle "AI Друг" {
+  usecase "UC-05: Настройка персонажа" as UC05
+  usecase "Альтернатива A1: Пользователь сбрасывает настройки к значениям по умолчанию." as Alt1
+  usecase "Альтернатива A2: Пользователь сохраняет шаблон настроек." as Alt2
+  usecase "Негативный N1: Недопустимое значение (температура вне диапазона) — поле подсвечено." as Neg1
+  usecase "Негативный N2: Настройки не сохранились — показывается ошибка и данные не теряются." as Neg2
+}
+actor "Пользователь" as Act0
+Act0 --> UC05
+UC05 ..> Alt1 : <<extend>>
+UC05 ..> Alt2 : <<extend>>
+UC05 ..> Neg1 : <<extend>>
+UC05 ..> Neg2 : <<extend>>
+@enduml

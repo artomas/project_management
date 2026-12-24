@@ -1,0 +1,24 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+title UC-14. Оформление подписки или покупка пакета сообщений
+rectangle "AI Друг" {
+  usecase "UC-14: Оформление подписки или покупка пакета сообщений" as UC14
+  usecase "Альтернатива A1: Пользователь отменяет оплату и возвращается в приложение." as Alt1
+  usecase "Альтернатива A2: Пользователь продлевает подписку заранее." as Alt2
+  usecase "Негативный N1: Платёж отклонён — план не меняется, показывается причина." as Neg1
+  usecase "Негативный N2: Повторный платёж (дубль) — эндпоинт идемпотентен, деньги не списываются дважды." as Neg2
+  usecase "Негативный N3: Пользователь закрыл окно оплаты — платёж отменяется." as Neg3
+}
+actor "Пользователь" as Act0
+rectangle "Платёжный шлюз" as Act1
+Act0 --> UC14
+Act1 --> UC14
+UC14 ..> Alt1 : <<extend>>
+UC14 ..> Alt2 : <<extend>>
+UC14 ..> Neg1 : <<extend>>
+UC14 ..> Neg2 : <<extend>>
+UC14 ..> Neg3 : <<extend>>
+@enduml

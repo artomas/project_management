@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+title UC-10. Удаление диалога или очистка истории
+rectangle "AI Друг" {
+  usecase "UC-10: Удаление диалога или очистка истории" as UC10
+  usecase "Альтернатива A1: Пользователь отменяет операцию." as Alt1
+  usecase "Альтернатива A2: Пользователь удаляет все диалоги разом." as Alt2
+  usecase "Негативный N1: Удаление не удалось — диалог остаётся, показывается ошибка." as Neg1
+  usecase "Негативный N2: Пользователь закрыл окно подтверждения — операция отменена." as Neg2
+}
+actor "Пользователь" as Act0
+Act0 --> UC10
+UC10 ..> Alt1 : <<extend>>
+UC10 ..> Alt2 : <<extend>>
+UC10 ..> Neg1 : <<extend>>
+UC10 ..> Neg2 : <<extend>>
+@enduml

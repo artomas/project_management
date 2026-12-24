@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+title UC-07. Отправка сообщения и получение ответа со стримингом
+rectangle "AI Друг" {
+  usecase "UC-07: Отправка сообщения и получение ответа со стримингом" as UC07
+  usecase "Альтернатива A1: Пользователь отменяет отправку до получения первого токена." as Alt1
+  usecase "Альтернатива A2: Пользователь повторяет генерацию последнего ответа." as Alt2
+  usecase "Негативный N1: Дневной лимит исчерпан — отправка блокируется, предлагается подписка." as Neg1
+  usecase "Негативный N2: Таймаут или обрыв стрима — сообщение помечается «не доставлено», доступна повторная отправка." as Neg2
+}
+actor "Пользователь" as Act0
+rectangle "LLM-провайдер (OpenRouter)" as Act1
+Act0 --> UC07
+Act1 --> UC07
+UC07 ..> Alt1 : <<extend>>
+UC07 ..> Alt2 : <<extend>>
+UC07 ..> Neg1 : <<extend>>
+UC07 ..> Neg2 : <<extend>>
+@enduml

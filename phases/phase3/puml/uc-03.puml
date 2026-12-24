@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+title UC-03. Просмотр карточки персонажа
+rectangle "AI Друг" {
+  usecase "UC-03: Просмотр карточки персонажа" as UC03
+  usecase "Альтернатива A1: Пользователь добавляет персонажа в избранное прямо из карточки." as Alt1
+  usecase "Альтернатива A2: Пользователь копирует ссылку на персонажа." as Alt2
+  usecase "Негативный N1: Персонаж удалён владельцем — карточка помечается как недоступная." as Neg1
+  usecase "Негативный N2: Слишком много примеров — показывается свёртка." as Neg2
+}
+actor "Пользователь" as Act0
+Act0 --> UC03
+UC03 ..> Alt1 : <<extend>>
+UC03 ..> Alt2 : <<extend>>
+UC03 ..> Neg1 : <<extend>>
+UC03 ..> Neg2 : <<extend>>
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+title UC-04. Создание собственного персонажа
+rectangle "AI Друг" {
+  usecase "UC-04: Создание собственного персонажа" as UC04
+  usecase "Альтернатива A1: Пользователь задаёт стартовые реплики и температуру." as Alt1
+  usecase "Альтернатива A2: Пользователь редактирует промпт и проверяет на лету." as Alt2
+  usecase "Негативный N1: Промпт отклонён модерацией — показывается причина и предлагается исправить." as Neg1
+  usecase "Негативный N2: Квота на создание исчерпана — предлагается подписка или удаление старого персонажа." as Neg2
+}
+actor "Пользователь" as Act0
+Act0 --> UC04
+UC04 ..> Alt1 : <<extend>>
+UC04 ..> Alt2 : <<extend>>
+UC04 ..> Neg1 : <<extend>>
+UC04 ..> Neg2 : <<extend>>
+@enduml

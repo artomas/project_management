@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+title UC-01. Регистрация и вход в мини-приложение
+rectangle "AI Друг" {
+  usecase "UC-01: Регистрация и вход в мини-приложение" as UC01
+  usecase "Альтернатива A1: Если пользователь уже есть — вход без регистрации." as Alt1
+  usecase "Альтернатива A2: Если у пользователя активна подписка — система загружает текущий план и лимиты." as Alt2
+  usecase "Негативный N1: Подпись initData не прошла проверку — доступ запрещён, показывается ошибка." as Neg1
+  usecase "Негативный N2: Лимит открытых сессий превышен — предлагается завершить старую сессию." as Neg2
+}
+actor "Пользователь" as Act0
+rectangle "Платёжный шлюз" as Act1
+Act0 --> UC01
+Act1 --> UC01
+UC01 ..> Alt1 : <<extend>>
+UC01 ..> Alt2 : <<extend>>
+UC01 ..> Neg1 : <<extend>>
+UC01 ..> Neg2 : <<extend>>
+@enduml

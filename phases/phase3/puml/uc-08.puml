@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+title UC-08. Просмотр истории диалога
+rectangle "AI Друг" {
+  usecase "UC-08: Просмотр истории диалога" as UC08
+  usecase "Альтернатива A1: Пользователь ищет по тексту сообщений." as Alt1
+  usecase "Альтернатива A2: Пользователь удаляет сообщение из истории." as Alt2
+  usecase "Негативный N1: История повреждена или не загрузилась — показывается сообщение об ошибке." as Neg1
+  usecase "Негативный N2: Диалог удалён в другой сессии — список обновляется." as Neg2
+}
+actor "Пользователь" as Act0
+Act0 --> UC08
+UC08 ..> Alt1 : <<extend>>
+UC08 ..> Alt2 : <<extend>>
+UC08 ..> Neg1 : <<extend>>
+UC08 ..> Neg2 : <<extend>>
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+title UC-02. Выбор готового персонажа из каталога
+rectangle "AI Друг" {
+  usecase "UC-02: Выбор готового персонажа из каталога" as UC02
+  usecase "Альтернатива A1: Пользователь добавляет персонажа в избранное." as Alt1
+  usecase "Альтернатива A2: Пользователь сразу начинает диалог из карточки." as Alt2
+  usecase "Негативный N1: Каталог не загрузился — показывается кэшированный список и сообщение о повторе." as Neg1
+  usecase "Негативный N2: Персонаж архивирован — карточка скрыта, предлагается вернуться в каталог." as Neg2
+}
+actor "Пользователь" as Act0
+Act0 --> UC02
+UC02 ..> Alt1 : <<extend>>
+UC02 ..> Alt2 : <<extend>>
+UC02 ..> Neg1 : <<extend>>
+UC02 ..> Neg2 : <<extend>>
+@enduml
